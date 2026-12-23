@@ -207,7 +207,7 @@ test('ビルド: 日本語版と英語版は、文言（window.PT_MSG）のほ�
   const en = scriptsOf(read('pac-tester-en.html'));
   assert.equal(ja.length, 6);
   assert.equal(en.length, 6);
-  // 0: acorn（そのまま）、1: 文言、2: core.js、3: 隔離用の枠、4: app.js、5: reset-storage.js（保存した内容をすべて消す）
+  // 0: acorn（そのまま）、1: 文言、2: core.js、3: 隔離用の枠、4: app.js、5: reset-storage.js（保存したデータをすべて削除）
   assert.equal(en[0].code, ja[0].code, 'acorn');
   assert.match(ja[1].code, /^window\.PT_MSG = /);
   assert.match(en[1].code, /^window\.PT_MSG = /);
