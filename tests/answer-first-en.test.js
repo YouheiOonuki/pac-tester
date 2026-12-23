@@ -1,5 +1,5 @@
 'use strict';
-// 型 A: <main> の最初の段落は答えの文。今の最初の段落（「▶ …」のリンク）は字を変えずにその後ろ。
+// 型 A: <main> の最初の段落は答えの文。今の最初の段落（「…」のリンク）は字を変えずにその後ろ。
 // 足した回: yorozu-plans D976・Q-1191
 // title・description・h1 は変えない（このテストは見ない。字は行のまま）
 const test = require('node:test');
@@ -16,7 +16,7 @@ const firstP = html => {
 const PAGES = [
   ['en/guide.html',
     'PAC File Tester evaluates a PAC file offline: paste your PAC, write one URL per line, and the Results table shows the return value (DIRECT or PROXY host:port) for each URL. The tool is a single file, pac-tester-en.html, and provides the 14 standard functions available inside a PAC file.',
-    '<a href="./">▶ Download PAC File Tester</a>'],
+    '<a href="./">Download PAC File Tester</a>'],
 ];
 
 for (const [file, answer, link] of PAGES) {
