@@ -66,21 +66,22 @@
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../skin-v3.css">
 </head>
 <body>
 
-  <header class="app-header">
-    <h1>PAC File Tester guide</h1>
-    <p class="subtitle">PAC basics, helper function reference, common mistakes, diff mode, safety and FAQ</p>
-    <p class="lang-switch"><a href="../guide.html" hreflang="ja" lang="ja">日本語</a></p>
+  <header class="v3-head">
+    <a class="v3-logo" href="../../en/">yorozu-craft</a>
+    <a class="v3-lang" href="../guide.html" lang="ja" hreflang="ja">日本語</a>
   </header>
 
-  <main class="app-main">
+  <main class="v3-read">
 
+    <h1>PAC File Tester guide</h1>
     <p class="card">PAC File Tester evaluates a PAC file offline: paste your PAC, write one URL per line, and the Results table shows the return value (DIRECT or PROXY host:port) for each URL. The tool is a single file, pac-tester-en.html, and provides the 14 standard functions available inside a PAC file.</p>
 
-    <p class="card" style="text-align:center"><a href="./">▶ Download PAC File Tester</a></p>
-
+    <p class="card"><a href="./">Download PAC File Tester</a></p>
+    <p class="subtitle"><a href="#basics">PAC basics</a>, <a href="#helpers">helper function reference</a>, <a href="#mistakes">common mistakes</a>, <a href="#diff">diff mode</a>, safety and <a href="#faq">FAQ</a></p>
 
     <article class="card content" id="basics">
       <h2>PAC basics</h2>
@@ -147,23 +148,23 @@
         <summary>All 14 functions and their pitfalls</summary>
         <p>Their behaviour follows the Firefox and Chromium implementations (both descend from Netscape's original code).</p>
       <div class="table-wrap">
-        <table class="tbl">
+        <table class="tbl stack">
           <thead><tr><th>Function</th><th>What it does</th><th>Pitfalls</th></tr></thead>
           <tbody>
-            <tr><td><code>isPlainHostName(host)</code></td><td>True if the host name has no dot (e.g. <code>intranet</code>)</td><td>False for IPv6 addresses (containing <code>:</code>)</td></tr>
-            <tr><td><code>dnsDomainIs(host, domain)</code></td><td>True if <code>host</code> ends with <code>domain</code></td><td>Case-sensitive. Without the leading dot, <code>"example.com"</code> also matches <code>badexample.com</code></td></tr>
-            <tr><td><code>localHostOrDomainIs(host, hostdom)</code></td><td>True if they are identical, or if a host with no domain matches the start of <code>hostdom</code></td><td><code>localHostOrDomainIs("www", "www.example.com")</code> is true</td></tr>
-            <tr><td><code>isResolvable(host)</code></td><td>True if the host resolves to an IP address</td><td>False for hosts not in the host-to-IP table</td></tr>
-            <tr><td><code>isInNet(host, pattern, mask)</code></td><td>True if the IP address is in that network</td><td>A host name is resolved through the table first. The mask must be dotted (<code>"255.255.0.0"</code>); <code>/16</code> does not work</td></tr>
-            <tr><td><code>dnsResolve(host)</code></td><td>Returns the IP address</td><td><code>null</code> if it can't be resolved</td></tr>
-            <tr><td><code>convert_addr(ip)</code></td><td>Converts an IP address to a 32-bit integer</td><td>Signed, as in browsers (<code>192.168.0.1</code> is negative)</td></tr>
-            <tr><td><code>myIpAddress()</code></td><td>The client's own IP address</td><td>Returns the value from the settings</td></tr>
-            <tr><td><code>dnsDomainLevels(host)</code></td><td>The number of dots</td><td><code>www.example.com</code> gives 2</td></tr>
-            <tr><td><code>shExpMatch(str, pattern)</code></td><td>Wildcard match</td><td><code>*</code> is zero or more characters, <code>?</code> exactly one. True only if the <strong>whole</strong> string matches. Case-sensitive. Other characters are literal here, but some browsers treat <code>[ ]</code> or <code>+</code> as regular expression syntax, so avoid them</td></tr>
-            <tr><td><code>weekdayRange(wd1, wd2, "GMT")</code></td><td>Day-of-week range</td><td>Three upper-case English letters such as <code>"MON"</code>. Can wrap around the week (<code>"FRI", "MON"</code>). A final <code>"GMT"</code> uses the UTC day</td></tr>
-            <tr><td><code>dateRange(…)</code></td><td>Range of days, months and years</td><td>If the range ends with a month only, it runs to the last day of that month (browser implementations can be a few days off in months with fewer than 31 days)</td></tr>
-            <tr><td><code>timeRange(…)</code></td><td>Time-of-day range</td><td><code>timeRange(9, 17)</code> means 9:00 to 17:59. Hours-only ranges do not wrap past midnight (<code>timeRange(22, 6)</code> is always false); <code>timeRange(22, 0, 6, 0)</code> does</td></tr>
-            <tr><td><code>alert(message)</code></td><td>Outputs a message</td><td>Shown on that URL's row in the results</td></tr>
+            <tr><td><code>isPlainHostName(host)</code></td><td data-l="What it does">True if the host name has no dot (e.g. <code>intranet</code>)</td><td data-l="Pitfalls">False for IPv6 addresses (containing <code>:</code>)</td></tr>
+            <tr><td><code>dnsDomainIs(host, domain)</code></td><td data-l="What it does">True if <code>host</code> ends with <code>domain</code></td><td data-l="Pitfalls">Case-sensitive. Without the leading dot, <code>"example.com"</code> also matches <code>badexample.com</code></td></tr>
+            <tr><td><code>localHostOrDomainIs(host, hostdom)</code></td><td data-l="What it does">True if they are identical, or if a host with no domain matches the start of <code>hostdom</code></td><td data-l="Pitfalls"><code>localHostOrDomainIs("www", "www.example.com")</code> is true</td></tr>
+            <tr><td><code>isResolvable(host)</code></td><td data-l="What it does">True if the host resolves to an IP address</td><td data-l="Pitfalls">False for hosts not in the host-to-IP table</td></tr>
+            <tr><td><code>isInNet(host, pattern, mask)</code></td><td data-l="What it does">True if the IP address is in that network</td><td data-l="Pitfalls">A host name is resolved through the table first. The mask must be dotted (<code>"255.255.0.0"</code>); <code>/16</code> does not work</td></tr>
+            <tr><td><code>dnsResolve(host)</code></td><td data-l="What it does">Returns the IP address</td><td data-l="Pitfalls"><code>null</code> if it can't be resolved</td></tr>
+            <tr><td><code>convert_addr(ip)</code></td><td data-l="What it does">Converts an IP address to a 32-bit integer</td><td data-l="Pitfalls">Signed, as in browsers (<code>192.168.0.1</code> is negative)</td></tr>
+            <tr><td><code>myIpAddress()</code></td><td data-l="What it does">The client's own IP address</td><td data-l="Pitfalls">Returns the value from the settings</td></tr>
+            <tr><td><code>dnsDomainLevels(host)</code></td><td data-l="What it does">The number of dots</td><td data-l="Pitfalls"><code>www.example.com</code> gives 2</td></tr>
+            <tr><td><code>shExpMatch(str, pattern)</code></td><td data-l="What it does">Wildcard match</td><td data-l="Pitfalls"><code>*</code> is zero or more characters, <code>?</code> exactly one. True only if the <strong>whole</strong> string matches. Case-sensitive. Other characters are literal here, but some browsers treat <code>[ ]</code> or <code>+</code> as regular expression syntax, so avoid them</td></tr>
+            <tr><td><code>weekdayRange(wd1, wd2, "GMT")</code></td><td data-l="What it does">Day-of-week range</td><td data-l="Pitfalls">Three upper-case English letters such as <code>"MON"</code>. Can wrap around the week (<code>"FRI", "MON"</code>). A final <code>"GMT"</code> uses the UTC day</td></tr>
+            <tr><td><code>dateRange(…)</code></td><td data-l="What it does">Range of days, months and years</td><td data-l="Pitfalls">If the range ends with a month only, it runs to the last day of that month (browser implementations can be a few days off in months with fewer than 31 days)</td></tr>
+            <tr><td><code>timeRange(…)</code></td><td data-l="What it does">Time-of-day range</td><td data-l="Pitfalls"><code>timeRange(9, 17)</code> means 9:00 to 17:59. Hours-only ranges do not wrap past midnight (<code>timeRange(22, 6)</code> is always false); <code>timeRange(22, 0, 6, 0)</code> does</td></tr>
+            <tr><td><code>alert(message)</code></td><td data-l="What it does">Outputs a message</td><td data-l="Pitfalls">Shown on that URL's row in the results</td></tr>
           </tbody>
         </table>
       </div>
@@ -218,10 +219,10 @@
       </ul>
         <div id="licenses"><p>The tool's code is under the MIT License (GitHub). pac-tester-en.html embeds this library unchanged:</p>
       <div class="table-wrap">
-        <table class="tbl">
+        <table class="tbl stack">
           <thead><tr><th>Library</th><th>Version</th><th>License</th><th>Used for</th></tr></thead>
           <tbody>
-            <tr><td>acorn</td><td>8.18.0</td><td>MIT</td><td>Parsing the PAC for the checks (it builds a syntax tree only; it doesn't run the PAC)</td></tr>
+            <tr><td>acorn</td><td data-l="Version">8.18.0</td><td data-l="License">MIT</td><td data-l="Used for">Parsing the PAC for the checks (it builds a syntax tree only; it doesn't run the PAC)</td></tr>
           </tbody>
         </table>
       </div>
@@ -239,7 +240,7 @@
     <p class="small translation-note">This is an English translation of the <a href="../guide.html" hreflang="ja">Japanese page</a>. If the two differ, the Japanese version prevails.</p>
   </main>
 
-  <footer class="app-footer">
+  <footer class="v3-foot">
     <nav class="footer-nav" aria-label="Footer">
       <ul>
         <li><a href="../../en/">yorozu-craft</a></li>

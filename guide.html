@@ -65,18 +65,27 @@
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./skin-v3.css">
 </head>
 <body>
 
-  <header class="app-header">
-    <h1>PAC ファイル テスターの使い方</h1>
-    <p class="subtitle">PAC の基本・ヘルパー関数の一覧・よくあるミス・差分モード・安全性・よくある質問</p>
-    <p class="lang-switch"><a href="./en/guide.html" hreflang="en" lang="en">English</a></p>
+  <header class="v3-head">
+    <a class="v3-logo" href="../">yorozu-craft</a>
+    <div class="yt-search" role="search" data-base="/" data-lazy>
+      <label for="yt-q" class="visually-hidden">何に困っていますか</label>
+      <div class="yt-row"><input id="yt-q" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="yt-q-list" autocomplete="off" enterkeyhint="go" placeholder="親の医療費が高い、年末調整"><button type="button" class="yt-go">探す</button></div>
+      <ul id="yt-q-list" role="listbox" aria-label="道具の候補" hidden></ul>
+      <p class="yt-status visually-hidden" aria-live="polite"></p>
+      <p class="yt-empty" hidden>見つかりません。<a href="/all/">すべての道具を見る</a></p>
+    </div>
+    <a class="v3-lang" href="./en/guide.html" lang="en" hreflang="en">English</a>
   </header>
 
-  <main class="app-main">
+  <main class="v3-read">
 
-    <p class="card" style="text-align:center"><a href="./">▶ PAC ファイル テスターのダウンロードはこちら</a></p>
+    <h1>PAC ファイル テスターの使い方</h1>
+    <p class="card"><a href="./">PAC ファイル テスターのダウンロードはこちら</a></p>
+    <p class="subtitle"><a href="#basics">PAC の基本</a>・<a href="#helpers">ヘルパー関数の一覧</a>・<a href="#mistakes">よくあるミス</a>・<a href="#diff">差分モード</a>・<a href="#safety">安全性</a>・<a href="#faq">よくある質問</a></p>
 
     <article class="card content" id="basics">
       <h2>PAC の基本</h2>
@@ -102,23 +111,23 @@
         <summary>関数の一覧（14 個）と注意点</summary>
         <p>Firefox・Chromium の実装は、どちらも Netscape の元の実装を引き継いだものです。</p>
         <div class="table-wrap">
-          <table class="tbl">
+          <table class="tbl stack">
             <thead><tr><th>関数</th><th>働き</th><th>注意点</th></tr></thead>
             <tbody>
-              <tr><td><code>isPlainHostName(host)</code></td><td>ホスト名にドットが無いか（例: <code>intranet</code>）</td><td>IPv6 アドレス（<code>:</code> を含む）は false</td></tr>
-              <tr><td><code>dnsDomainIs(host, domain)</code></td><td><code>host</code> が <code>domain</code> で終わるか</td><td>大文字・小文字を区別する。<code>"example.com"</code> のように先頭のドットが無いと <code>badexample.com</code> にも当てはまる</td></tr>
-              <tr><td><code>localHostOrDomainIs(host, hostdom)</code></td><td>完全に同じか、ドメイン無しの名前が <code>hostdom</code> の先頭と同じか</td><td><code>localHostOrDomainIs("www", "www.example.com")</code> は true</td></tr>
-              <tr><td><code>isResolvable(host)</code></td><td>IP アドレスに解決できるか</td><td>対応表に無いホストは false</td></tr>
-              <tr><td><code>isInNet(host, pattern, mask)</code></td><td>IP アドレスがそのネットワークに入るか</td><td>ホスト名は対応表で IP にしてから比べる。マスクは <code>"255.255.0.0"</code> の形（<code>/16</code> は使えない）</td></tr>
-              <tr><td><code>dnsResolve(host)</code></td><td>IP アドレスを返す</td><td>解決できなければ <code>null</code></td></tr>
-              <tr><td><code>convert_addr(ip)</code></td><td>IP アドレスを 32 ビットの整数にする</td><td>ブラウザと同じく符号付き（<code>192.168.0.1</code> は負の数）</td></tr>
-              <tr><td><code>myIpAddress()</code></td><td>自分の IP アドレス</td><td>評価の設定の値を返す</td></tr>
-              <tr><td><code>dnsDomainLevels(host)</code></td><td>ドットの数</td><td><code>www.example.com</code> は 2</td></tr>
-              <tr><td><code>shExpMatch(str, pattern)</code></td><td>ワイルドカードでの一致</td><td><code>*</code> は 0 文字以上、<code>?</code> は 1 文字。<strong>全体が一致したときだけ</strong> true。大文字・小文字を区別する。ほかの記号は文字そのもの（ブラウザによっては <code>[ ]</code> や <code>+</code> が正規表現として効いてしまうので、使わないのが安全）</td></tr>
-              <tr><td><code>weekdayRange(wd1, wd2, "GMT")</code></td><td>曜日の範囲</td><td><code>"MON"</code> のように大文字の英語 3 文字。<code>"FRI", "MON"</code> のように週をまたげる。最後に <code>"GMT"</code> で UTC の曜日</td></tr>
-              <tr><td><code>dateRange(…)</code></td><td>日・月・年の範囲</td><td>終わりに月だけを書くと、その月の末日まで（ブラウザの実装では 31 日の無い月で数日ずれることがある）</td></tr>
-              <tr><td><code>timeRange(…)</code></td><td>時刻の範囲</td><td><code>timeRange(9, 17)</code> は 9:00〜17:59。時だけの指定は日をまたがない（<code>timeRange(22, 6)</code> は常に false）。<code>timeRange(22, 0, 6, 0)</code> なら日をまたげる</td></tr>
-              <tr><td><code>alert(message)</code></td><td>メッセージを出す</td><td>結果の表の、その URL の行に出る</td></tr>
+              <tr><td><code>isPlainHostName(host)</code></td><td data-l="働き">ホスト名にドットが無いか（例: <code>intranet</code>）</td><td data-l="注意点">IPv6 アドレス（<code>:</code> を含む）は false</td></tr>
+              <tr><td><code>dnsDomainIs(host, domain)</code></td><td data-l="働き"><code>host</code> が <code>domain</code> で終わるか</td><td data-l="注意点">大文字・小文字を区別する。<code>"example.com"</code> のように先頭のドットが無いと <code>badexample.com</code> にも当てはまる</td></tr>
+              <tr><td><code>localHostOrDomainIs(host, hostdom)</code></td><td data-l="働き">完全に同じか、ドメイン無しの名前が <code>hostdom</code> の先頭と同じか</td><td data-l="注意点"><code>localHostOrDomainIs("www", "www.example.com")</code> は true</td></tr>
+              <tr><td><code>isResolvable(host)</code></td><td data-l="働き">IP アドレスに解決できるか</td><td data-l="注意点">対応表に無いホストは false</td></tr>
+              <tr><td><code>isInNet(host, pattern, mask)</code></td><td data-l="働き">IP アドレスがそのネットワークに入るか</td><td data-l="注意点">ホスト名は対応表で IP にしてから比べる。マスクは <code>"255.255.0.0"</code> の形（<code>/16</code> は使えない）</td></tr>
+              <tr><td><code>dnsResolve(host)</code></td><td data-l="働き">IP アドレスを返す</td><td data-l="注意点">解決できなければ <code>null</code></td></tr>
+              <tr><td><code>convert_addr(ip)</code></td><td data-l="働き">IP アドレスを 32 ビットの整数にする</td><td data-l="注意点">ブラウザと同じく符号付き（<code>192.168.0.1</code> は負の数）</td></tr>
+              <tr><td><code>myIpAddress()</code></td><td data-l="働き">自分の IP アドレス</td><td data-l="注意点">評価の設定の値を返す</td></tr>
+              <tr><td><code>dnsDomainLevels(host)</code></td><td data-l="働き">ドットの数</td><td data-l="注意点"><code>www.example.com</code> は 2</td></tr>
+              <tr><td><code>shExpMatch(str, pattern)</code></td><td data-l="働き">ワイルドカードでの一致</td><td data-l="注意点"><code>*</code> は 0 文字以上、<code>?</code> は 1 文字。<strong>全体が一致したときだけ</strong> true。大文字・小文字を区別する。ほかの記号は文字そのもの（ブラウザによっては <code>[ ]</code> や <code>+</code> が正規表現として効いてしまうので、使わないのが安全）</td></tr>
+              <tr><td><code>weekdayRange(wd1, wd2, "GMT")</code></td><td data-l="働き">曜日の範囲</td><td data-l="注意点"><code>"MON"</code> のように大文字の英語 3 文字。<code>"FRI", "MON"</code> のように週をまたげる。最後に <code>"GMT"</code> で UTC の曜日</td></tr>
+              <tr><td><code>dateRange(…)</code></td><td data-l="働き">日・月・年の範囲</td><td data-l="注意点">終わりに月だけを書くと、その月の末日まで（ブラウザの実装では <span class="v3-nb">31 日</span>の無い月で数日ずれることがある）</td></tr>
+              <tr><td><code>timeRange(…)</code></td><td data-l="働き">時刻の範囲</td><td data-l="注意点"><code>timeRange(9, 17)</code> は 9:00〜17:59。時だけの指定は日をまたがない（<code>timeRange(22, 6)</code> は常に false）。<code>timeRange(22, 0, 6, 0)</code> なら日をまたげる</td></tr>
+              <tr><td><code>alert(message)</code></td><td data-l="働き">メッセージを出す</td><td data-l="注意点">結果の表の、その URL の行に出る</td></tr>
             </tbody>
           </table>
         </div>
@@ -241,10 +250,10 @@
         <summary>埋め込んでいるライブラリ</summary>
         <p>pac-tester.html には、次のライブラリをそのまま埋め込んでいます。</p>
         <div class="table-wrap">
-          <table class="tbl">
+          <table class="tbl stack">
             <thead><tr><th>ライブラリ</th><th>バージョン</th><th>ライセンス</th><th>用途</th></tr></thead>
             <tbody>
-              <tr><td>acorn</td><td>8.18.0</td><td>MIT</td><td>PAC の構文を調べる（構文木を作るだけで、PAC は実行しない）</td></tr>
+              <tr><td>acorn</td><td data-l="バージョン">8.18.0</td><td data-l="ライセンス">MIT</td><td data-l="用途">PAC の構文を調べる（構文木を作るだけで、PAC は実行しない）</td></tr>
             </tbody>
           </table>
         </div>
@@ -265,7 +274,7 @@
 
   </main>
 
-  <footer class="app-footer">
+  <footer class="v3-foot">
     <nav class="footer-nav" aria-label="フッターナビゲーション">
       <ul>
         <li><a href="../">yorozu-craft トップ</a></li>
@@ -278,6 +287,7 @@
     <p>&copy; 2026 yorozu-craft. All rights reserved.</p>
   </footer>
 
+  <script src="./screen-v3.js"></script>
   <!-- Cloudflare Web Analytics（Cookie を使わないアクセス解析） --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b79bf821e1fd4b6683866d493b1de426"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
