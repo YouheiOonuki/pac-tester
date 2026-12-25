@@ -93,3 +93,10 @@ test('CSV: 引用符・改行・式に見える値の扱い', () => {
   const csv = Core.toCsv(['a', 'b'], [['x,y', 'say "hi"'], ['=1+1', 'line\nbreak']]);
   assert.equal(csv, 'a,b\r\n"x,y","say ""hi"""\r\n\'=1+1,"line\nbreak"\r\n');
 });
+
+test('decodeText: BOM のある UTF-16・UTF-8 も読む。無ければ UTF-8、だめなら Shift_JIS', () => {
+  const le = Buffer.from('\uFEFF// 社内\r\nabc', 'utf16le'), be = Buffer.from(le).swap16();
+  for (const b of [le, be, Buffer.from('\uFEFF// 社内\r\nabc'), Buffer.from('// 社内\r\nabc')]) assert.equal(Core.decodeText(Uint8Array.from(b)), '// 社内\r\nabc');
+  assert.equal(Core.decodeText(Uint8Array.from([0x93, 0xfa, 0x96, 0x7b])), '日本');
+  assert.equal(Core.decodeText(new Uint8Array(0)), '');
+});
