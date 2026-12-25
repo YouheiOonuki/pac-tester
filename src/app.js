@@ -642,16 +642,10 @@
   }
 
   // ---------- ファイル ----------
-  function decodeText(buf) {
-    // ほとんどは UTF-8。Windows のメモ帳などで作った Shift_JIS のファイルも読めるようにする
-    try { return new TextDecoder('utf-8', { fatal: true }).decode(buf).replace(/^\uFEFF/, ''); } catch (e) { /* 次へ */ }
-    try { return new TextDecoder('shift_jis').decode(buf); } catch (e) { /* 次へ */ }
-    return new TextDecoder('utf-8').decode(buf);
-  }
   function readFile(file, done) {
     if (file.size > 5 * 1024 * 1024) { toast(A.fileTooBig); return; }
     var r = new FileReader();
-    r.onload = function () { done(decodeText(new Uint8Array(r.result))); };
+    r.onload = function () { done(Core.decodeText(new Uint8Array(r.result))); };
     r.onerror = function () { toast(A.fileReadError); };
     r.readAsArrayBuffer(file);
   }

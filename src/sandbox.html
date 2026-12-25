@@ -85,7 +85,7 @@
       if (w !== worker || settled) return;
       settled = true;
       stopWorker();
-      var line = ev && ev.lineno ? ev.lineno - offset : 0;
+      var line = ev && ev.lineno ? Math.min(ev.lineno - offset, lineCount(pac.code) + 1) : 0;   // 閉じ忘れは後ろに足した行で見つかるので、PAC の最後の行にする
       onFail(t(j, 'loadFail', { line: line > 0 ? t(j, 'loadFailLine', { line: line }) : '', msg: (ev && ev.message) || t(j, 'syntaxError') }));
     };
   }

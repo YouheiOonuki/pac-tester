@@ -18,7 +18,7 @@ md-viewer と同じ形（オーナー決定）。**`pac-tester.html`（日本語
 
 ## 機能
 
-- **PAC の入力**：貼り付け、ファイルを開く・ドラッグ＆ドロップ（UTF-8 で読めなければ Shift_JIS）。入力が止まって 400ms 後に自動で評価（Ctrl+Enter・「評価する」でもすぐ）
+- **PAC の入力**：貼り付け、ファイルを開く・ドラッグ＆ドロップ（BOM があれば UTF-16・UTF-8、無ければ UTF-8、読めなければ Shift_JIS）。入力が止まって 400ms 後に自動で評価（Ctrl+Enter・「評価する」でもすぐ）
 - **テストする URL**：1 行に 1 つ。スキームを省くと http。`#` で始まる行はメモ。ホスト名は `new URL()` で取り出す（小文字・ポートなし）。`.txt` で読み込み・保存。最大 2,000 件
 - **評価の設定**：ホスト名と IP の対応表（DNS の代わり。「ホスト IP」と hosts ファイルの「IP ホスト…」の両方、`*.example.com` の形も可）、`myIpAddress()` の値、評価に使う日時と UTC との時差、https の URL のパスとクエリを除いて渡すか（既定オン。Chrome・Edge と同じ）
 - **ヘルパー関数**（`src/pac-runtime.js`）：isPlainHostName・dnsDomainIs・localHostOrDomainIs・isResolvable・isInNet・dnsResolve・convert_addr・myIpAddress・dnsDomainLevels・shExpMatch・weekdayRange・dateRange・timeRange・alert。Firefox・Chromium の実装（Netscape 由来の同じコード）に合わせた。意図して変えた点は 3 つ：
